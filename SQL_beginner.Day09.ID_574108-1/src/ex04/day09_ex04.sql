@@ -1,0 +1,25 @@
+CREATE OR REPLACE FUNCTION fnc_persons_female()
+RETURNS TABLE(
+	id bigint,
+	name varchar,
+	age integer,
+	gender varchar,
+	address varchar) AS $fnc_persons_female$
+		SELECT * FROM person WHERE gender = 'female';
+$fnc_persons_female$ LANGUAGE SQL;
+
+CREATE OR REPLACE FUNCTION fnc_persons_male()
+RETURNS TABLE(
+	id bigint,
+	name varchar,
+	age integer,
+	gender varchar,
+	address varchar) AS $fnc_persons_male$
+		SELECT * FROM person WHERE gender = 'male';
+$fnc_persons_male$ LANGUAGE SQL;
+
+SELECT *
+FROM fnc_persons_male();
+
+SELECT *
+FROM fnc_persons_female();
